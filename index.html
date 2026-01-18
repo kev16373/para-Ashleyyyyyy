@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ashley 💙✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  overflow:hidden;
+  font-family:'Playfair Display',serif;
+  background:radial-gradient(circle at bottom, #0b1d3a, #02010a 80%);
+}
+
+/* ESTRELLAS */
+.estrellas{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 80% 40%, #fff, transparent),
+    radial-gradient(1px 1px at 50% 70%, #fff, transparent),
+    radial-gradient(1px 1px at 10% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 20%, #fff, transparent);
+  animation: parpadeo 6s infinite alternate;
+  z-index:0;
+}
+
+@keyframes parpadeo{
+  from{opacity:.6}
+  to{opacity:1}
+}
+
+/* ESCENAS */
+.pantalla{
+  position:fixed;
+  inset:0;
+  background-size:contain;
+  background-position:center;
+  background-repeat:no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:opacity .8s ease;
+  z-index:1;
+}
+
+/* overlay */
+.filtro{
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle, rgba(0,0,0,.15), rgba(0,0,0,.6));
+}
+
+.contenido{
+  position:relative;
+  z-index:2;
+  color:white;
+  text-align:center;
+  padding:40px;
+  max-width:900px;
+}
+
+/* TEXTO */
+#texto{
+  font-size:46px;
+  line-height:1.7;
+  min-height:240px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-shadow:0 0 30px rgba(120,180,255,.6);
+}
+
+/* BOTÓN */
+button{
+  margin-top:60px;
+  padding:14px 42px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(135deg,#6fa8ff,#3b6cff);
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(80,140,255,.45);
+}
+
+/* PARTÍCULAS */
+.particula{
+  position:fixed;
+  bottom:-30px;
+  font-size:20px;
+  animation:subir 12s linear forwards;
+  pointer-events:none;
+  z-index:2;
+}
+
+@keyframes subir{
+  to{
+    transform:translateY(-120vh) rotate(20deg);
+    opacity:0;
+  }
+}
+
+/* FINAL */
+#final{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at top, #1b3b6f, #02010a);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+  color:white;
+}
+
+#final h1{
+  font-family:'Great Vibes',cursive;
+  font-size:100px;
+  text-shadow:0 0 50px rgba(180,220,255,.9);
+}
+
+#final span{
+  font-size:26px;
+  margin-top:25px;
+}
+
+#final button{
+  margin-top:50px;
+}
+
+/* CORAZÓN */
+#heart{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(1);
+  font-size:170px;
+  z-index:20;
+}
+
+/* FLASH */
+#flash{
+  position:fixed;
+  inset:0;
+  background:rgba(120,180,255,.9);
+  z-index:25;
+}
+
+/* EXPLOSIÓN */
+.explosion{
+  position:fixed;
+  font-size:26px;
+  animation:explode 3.5s ease-out forwards;
+  pointer-events:none;
+}
+
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y)) scale(2);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="estrellas"></div>
+
+<div class="pantalla" id="pantalla">
+  <div class="filtro"></div>
+  <div class="contenido">
+    <div id="texto"></div>
+    <button onclick="avanzar()">Sigue leyendo…</button>
+  </div>
+</div>
+
+<audio id="musica" src="alma.mp3"></audio>
+
+<script>
+const pantalla=document.getElementById("pantalla");
+const texto=document.getElementById("texto");
+const musica=document.getElementById("musica");
+
+const inicioCancion=38;
+const fadeInicio=68;
+
+let paso=0;
+let escribiendo=false;
+let fade=false;
+
+/* LETRA */
+const escenas=[
+ {img:"img1.jpg",t:"Toy ahorrando pa' comprarte el sol"},
+ {img:"img2.jpg",t:"Días grises cambian con tu voz"},
+ {img:"img3.jpg",t:"Veo las nubes color tornasol"},
+ {img:"img4.jpg",t:"Te acurruco dentro 'e un girasol"},
+ {img:"img5.jpg",t:"Tú me endulzas con tu pelo y me despego del suelo"},
+ {img:"img6.jpg",t:"Si tus labios están más buenos que los jugos que hace mi abuelo, ey"},
+ {img:"img7.jpg",t:"Tu cuerpo es poesía, por tus besos mataría"},
+ {img:"img8.jpg",t:"Cuéntame tus fantasías y practiquemos hacer hijos to' el día"},
+ {img:"img9.jpg",t:"Confía, más nunca tu nevera estará vacía"},
+ {img:"img10.jpg",t:"Contigo me siento rico aunque no haya na' en la alcancía, ey"}
+];
+
+function escribir(frase){
+  escribiendo=true;
+  texto.textContent="";
+  let i=0;
+  const w=setInterval(()=>{
+    texto.textContent+=frase[i++];
+    if(i>=frase.length){
+      clearInterval(w);
+      escribiendo=false;
+    }
+  },40);
+}
+
+/* CORAZONES + ESTRELLAS */
+setInterval(()=>{
+  const p=document.createElement("div");
+  p.className="particula";
+  p.textContent=Math.random()>.5?"💙":"✨";
+  p.style.left=Math.random()*100+"vw";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),12000);
+},1300);
+
+function avanzar(){
+  if(escribiendo) return;
+
+  if(paso===0){
+    musica.currentTime=inicioCancion;
+    musica.volume=1;
+    musica.play();
+  }
+
+  if(paso<escenas.length){
+    pantalla.style.opacity=0;
+    setTimeout(()=>{
+      pantalla.style.backgroundImage=`url('${escenas[paso].img}')`;
+      escribir(escenas[paso].t);
+      pantalla.style.opacity=1;
+      paso++;
+    },700);
+  }else{
+    final();
+  }
+}
+
+/* FADE AUDIO */
+setInterval(()=>{
+  if(!musica.paused && musica.currentTime>=fadeInicio) fade=true;
+  if(fade && musica.volume>0){
+    musica.volume-=0.015;
+    if(musica.volume<=0){
+      musica.volume=0;
+      musica.pause();
+    }
+  }
+},180);
+
+/* FINAL */
+function final(){
+  const f=document.createElement("div");
+  f.id="final";
+  f.innerHTML=`
+    <h1>Te Amo</h1>
+    <span>Ashley · desde el 1/1/2026</span>
+    <button onclick="latidoFinal()">Toca aquí 💙</button>
+  `;
+  document.body.appendChild(f);
+}
+
+/* 💓 LATIDO + EXPLOSIÓN */
+function latidoFinal(){
+  const h=document.createElement("div");
+  h.id="heart";
+  h.textContent="💙";
+  document.body.appendChild(h);
+
+  let latidos=0;
+  let escala=1;
+
+  const ritmo=setInterval(()=>{
+    latidos++;
+    escala+=0.45;
+    h.style.transform=`translate(-50%,-50%) scale(${escala})`;
+
+    if(latidos>=8){
+      clearInterval(ritmo);
+      h.remove();
+      explotar();
+    }
+  },600);
+}
+
+function explotar(){
+  const flash=document.createElement("div");
+  flash.id="flash";
+  document.body.appendChild(flash);
+  setTimeout(()=>flash.remove(),220);
+
+  for(let i=0;i<360;i++){
+    const e=document.createElement("div");
+    e.className="explosion";
+    e.textContent="💙";
+    e.style.left="50%";
+    e.style.top="50%";
+
+    const x=(Math.random()-0.5)*window.innerWidth*1.6;
+    const y=(Math.random()-0.5)*window.innerHeight*1.6;
+
+    e.style.setProperty("--x",x+"px");
+    e.style.setProperty("--y",y+"px");
+
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),3600);
+  }
+}
+</script>
+
+</body>
+</html>
